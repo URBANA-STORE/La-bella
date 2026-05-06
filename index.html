@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Bella - Joias Novas & Semi-Novas | Atendimento via WhatsApp</title>
+    <meta name="description" content="La Bella - Joalheria especializada em joias novas e semi-novas. Atendimento personalizado via WhatsApp. Anéis, colares, brincos e pulseiras com qualidade e sofisticação.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --gold: #C9A96E;
+            --gold-dark: #B8944F;
+            --gold-light: #E0D0B0;
+            --black: #1a1a1a;
+            --black-soft: #2a2a2a;
+            --white: #FFFFFF;
+            --cream: #FDF8F0;
+            --cream-dark: #F5EDDF;
+            --gray: #707070;
+            --gray-light: #f0f0f0;
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.10);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.14);
+            --shadow-gold: 0 10px 35px rgba(201, 169, 110, 0.25);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        ::selection {
+            background: var(--gold);
+            color: var(--white);
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+        ul {
+            list-style: none;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+        .section-title .subtitle {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            font-weight: 600;
+            color: var(--black);
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+        .section-title .divider {
+            display: inline-block;
+            width: 60px;
+            height: 2.5px;
+            background: var(--gold);
+            margin-top: 14px;
+            border-radius: 2px;
+        }
+
+        /* === HEADER === */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+        .header.scrolled {
+            box-shadow: var(--shadow-sm);
+            background: rgba(255, 255, 255, 0.97);
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 78px;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--black);
+            white-space: nowrap;
+        }
+        .logo i {
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+        .logo span {
+            color: var(--gold);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+        }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--black-soft);
+            position: relative;
+            letter-spacing: 0.3px;
+            padding: 6px 0;
+            transition: var(--transition);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+            border-radius: 1px;
+        }
+        .nav-links a:hover {
+            color: var(--gold-dark);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .whatsapp-btn-header {
+            background: #25D366;
+            color: #fff !important;
+            padding: 10px 20px !important;
+            border-radius: 50px !important;
+            font-weight: 600 !important;
+            font-size: 0.85rem !important;
+            display: flex !important;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.3s ease !important;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+        .whatsapp-btn-header:hover {
+            background: #1fb855 !important;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4) !important;
+            transform: translateY(-2px);
+            color: #fff !important;
+        }
+        .whatsapp-btn-header::after {
+            display: none !important;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+            z-index: 1001;
+        }
+        .hamburger span {
+            width: 26px;
+            height: 2.5px;
+            background: var(--black);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* === HERO === */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(160deg, #fdf8f0 0%, #faf5eb 30%, #fefefe 70%, #fdf8f0 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 78px;
+        }
+        .hero .container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-content {
+            flex: 1 1 420px;
+            animation: fadeInUp 1s ease forwards;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--black);
+            margin-bottom: 18px;
+            letter-spacing: -1px;
+        }
+        .hero h1 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 32px;
+            max-width: 480px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: var(--gold);
+            color: #fff;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-gold);
+            text-transform: uppercase;
+            font-family: 'Poppins', sans-serif;
+        }
+        .btn-primary:hover {
+            background: var(--gold-dark);
+            box-shadow: 0 14px 40px rgba(184, 148, 79, 0.4);
+            transform: translateY(-3px);
+        }
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: transparent;
+            color: var(--black);
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--black-soft);
+            cursor: pointer;
+            text-transform: uppercase;
+            font-family: 'Poppins', sans-serif;
+        }
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold-dark);
+            background: rgba(201, 169, 110, 0.04);
+            transform: translateY(-3px);
+        }
+        .hero-image {
+            flex: 1 1 380px;
+            position: relative;
+            animation: fadeInUp 1s ease 0.2s forwards;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 300px 300px 40px 40px;
+            box-shadow: var(--shadow-lg);
+            margin: 0 auto;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+        }
+        .hero-image .floating-badge {
+            position: absolute;
+            bottom: 30px;
+            right: 10px;
+            background: #fff;
+            padding: 14px 20px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-md);
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--black);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .hero-image .floating-badge i {
+            color: #25D366;
+            font-size: 1.2rem;
+        }
+
+        /* === CATEGORIAS === */
+        .categories {
+            padding: 80px 0 50px;
+            background: #fff;
+        }
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+        .category-card {
+            text-align: center;
+            padding: 30px 18px;
+            border-radius: var(--radius);
+            background: var(--cream);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1.5px solid transparent;
+        }
+        .category-card:hover {
+            background: #fff;
+            border-color: var(--gold-light);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-6px);
+        }
+        .category-card .icon-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 1.6rem;
+            color: var(--gold);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .category-card:hover .icon-circle {
+            background: var(--gold);
+            color: #fff;
+            box-shadow: var(--shadow-gold);
+        }
+        .category-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        /* === PRODUCTS === */
+        .products-section {
+            padding: 70px 0 80px;
+            background: #fff;
+        }
+        .products-section.seminovas {
+            background: var(--cream);
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background: #fff;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-8px);
+        }
+        .product-card .image-wrap {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1/1;
+            background: #f9f6f0;
+        }
+        .product-card .image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .product-card:hover .image-wrap img {
+            transform: scale(1.06);
+        }
+        .product-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+        .badge-new {
+            background: var(--gold);
+            color: #fff;
+        }
+        .badge-semi {
+            background: #e85d5d;
+            color: #fff;
+        }
+        .badge-discount {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: #1a1a1a;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            z-index: 2;
+        }
+        .product-info {
+            padding: 20px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--black);
+        }
+        .product-info .material {
+            font-size: 0.78rem;
+            color: var(--gray);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .product-info .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .price-original {
+            font-size: 0.85rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+        .price-current {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--black);
+            font-family: 'Playfair Display', serif;
+        }
+        .price-installments {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+        .btn-whatsapp-sm {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            background: #25D366;
+            color: #fff;
+            padding: 11px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.82rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            letter-spacing: 0.3px;
+            font-family: 'Poppins', sans-serif;
+            margin-top: auto;
+        }
+        .btn-whatsapp-sm:hover {
+            background: #1fb855;
+            box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
+            transform: translateY(-2px);
+        }
+
+        /* === COMO FUNCIONA === */
+        .how-it-works {
+            padding: 80px 0;
+            background: var(--cream);
+        }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+        }
+        .step-card {
+            text-align: center;
+            padding: 35px 20px;
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+        }
+        .step-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-5px);
+        }
+        .step-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+        .step-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .step-card p {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* === DEPOIMENTOS === */
+        .testimonials {
+            padding: 80px 0;
+            background: #fff;
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .testimonial-card {
+            background: var(--cream);
+            padding: 30px 24px;
+            border-radius: var(--radius);
+            position: relative;
+            transition: var(--transition);
+        }
+        .testimonial-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+        .testimonial-card .stars {
+            color: #f5c518;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            color: #444;
+            margin-bottom: 16px;
+            font-size: 0.92rem;
+        }
+        .testimonial-card .author {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--black);
+        }
+        .testimonial-card .author span {
+            display: block;
+            font-weight: 400;
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        /* === CTA FINAL === */
+        .cta-final {
+            padding: 90px 0;
+            background: linear-gradient(160deg, #1a1a1a 0%, #2a2a2a 100%);
+            text-align: center;
+            color: #fff;
+        }
+        .cta-final h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+        .cta-final h2 span {
+            color: var(--gold);
+        }
+        .cta-final p {
+            color: #ccc;
+            margin-bottom: 30px;
+            font-size: 1rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .cta-final .btn-primary {
+            font-size: 1rem;
+            padding: 16px 36px;
+        }
+
+        /* === FOOTER === */
+        .footer {
+            background: #111;
+            color: #ccc;
+            padding: 50px 0 20px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 35px;
+        }
+        .footer-col h4 {
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+        }
+        .footer-col p,
+        .footer-col a {
+            font-size: 0.85rem;
+            color: #aaa;
+            display: block;
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+        .footer-col a:hover {
+            color: var(--gold);
+        }
+        .footer-col .logo-footer {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .footer-col .logo-footer span {
+            color: var(--gold);
+        }
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #777;
+        }
+        .social-icons {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .social-icons a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ccc;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .social-icons a:hover {
+            background: var(--gold);
+            color: #fff;
+        }
+
+        /* === WHATSAPP FLOATING === */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 999;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.6rem;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: pulse 2.5s infinite;
+            border: none;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 14px 40px rgba(37, 211, 102, 0.5);
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                box-shadow: 0 8px 45px rgba(37, 211, 102, 0.7);
+            }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.6rem;
+            }
+            .hero .container {
+                flex-direction: column;
+                text-align: center;
+                gap: 35px;
+            }
+            .hero p {
+                margin: 0 auto 28px;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-image img {
+                max-width: 350px;
+            }
+            .hero-image .floating-badge {
+                right: 25%;
+                bottom: 5px;
+            }
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .testimonials-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: #fff;
+                flex-direction: column;
+                padding: 100px 30px 30px;
+                gap: 20px;
+                box-shadow: -5px 0 30px rgba(0, 0, 0, 0.12);
+                transition: right 0.4s ease;
+                z-index: 1000;
+                align-items: flex-start;
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 18px;
+            }
+            .steps-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 18px;
+                right: 18px;
+                font-size: 1.3rem;
+            }
+            .hero-image .floating-badge {
+                right: 15%;
+                font-size: 0.7rem;
+                padding: 10px 14px;
+            }
+        }
+        @media (max-width: 480px) {
+            .header-inner {
+                height: 65px;
+                padding: 0 16px;
+            }
+            .logo {
+                font-size: 1.3rem;
+            }
+            .hero {
+                padding-top: 65px;
+                min-height: auto;
+                padding-bottom: 40px;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .hero p {
+                font-size: 0.9rem;
+            }
+            .btn-primary,
+            .btn-outline {
+                padding: 12px 22px;
+                font-size: 0.8rem;
+            }
+            .categories-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .category-card {
+                padding: 20px 10px;
+            }
+            .category-card .icon-circle {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+            .products-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+            .product-info h3 {
+                font-size: 1rem;
+            }
+            .price-current {
+                font-size: 1.1rem;
+            }
+            .btn-whatsapp-sm {
+                font-size: 0.7rem;
+                padding: 9px 10px;
+                gap: 4px;
+            }
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .cta-final h2 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+  
+    <!-- ========== HEADER ========== -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-gem"></i> La <span>Bella</span>
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#hero" onclick="closeMenu()">Início</a>
+                <a href="#novas" onclick="closeMenu()">Joias Novas</a>
+                <a href="#seminovas" onclick="closeMenu()">Semi-Novas</a>
+                <a href="#como-funciona" onclick="closeMenu()">Como Funciona</a>
+                <a href="#depoimentos" onclick="closeMenu()">Depoimentos</a>
+                <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20vim%20pelo%20site%20La%20Bella%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es!"
+                class="whatsapp-btn-header" target="_blank" rel="noopener">
+                <i class="fa-brands fa-whatsapp"></i> Fale Conosco
+            </a>
+        </nav>
+        <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="hero">
+    <div class="container">
+        <div class="hero-content">
+            <span class="hero-badge">✨ Atendimento Exclusivo</span>
+            <h1>Joias que <span>encantam</span> em cada detalhe</h1>
+            <p>Descubra peças novas e semi-novas selecionadas com excelência. Compre com segurança e receba atendimento personalizado pelo WhatsApp.</p>
+            <div class="hero-buttons">
+                <a href="#novas" class="btn-primary"><i class="fa-solid fa-sparkles"></i> Ver Catálogo</a>
+                <a href="https://wa.me/5511999999999?text=Ol%C3%A1%21+Quero+saber+mais+sobre+as+joias+da+La+Bella+%F0%9F%92%8E"
+                class="btn-outline" target="_blank" rel="noopener">
+                <i class="fa-brands fa-whatsapp"></i> Comprar Agora
+            </a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&h=750&fit=crop&auto=format"
+        alt="Anel de diamante La Bella" loading="eager">
+        <div class="floating-badge">
+            <i class="fa-brands fa-whatsapp"></i> Atendimento 24h
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ========== CATEGORIAS ========== -->
+<section class="categories">
+    <div class="container">
+        <div class="section-title">
+            <span class="subtitle">Categorias</span>
+            <h2>Explore Nossa Coleção</h2>
+            <span class="divider"></span>
+        </div>
+        <div class="categories-grid">
+            <div class="category-card" onclick="scrollToSection('novas')">
+                <div class="icon-circle"><i class="fa-solid fa-ring"></i></div>
+                <h4>Anéis</h4>
+            </div>
+            <div class="category-card" onclick="scrollToSection('novas')">
+                <div class="icon-circle"><i class="fa-solid fa-necklace"></i></div>
+                <h4>Colares</h4>
+            </div>
+            <div class="category-card" onclick="scrollToSection('novas')">
+                <div class="icon-circle"><i class="fa-solid fa-earrings"></i></div>
+                <h4>Brincos</h4>
+            </div>
+            <div class="category-card" onclick="scrollToSection('novas')">
+                <div class="icon-circle"><i class="fa-solid fa-bracelet"></i></div>
+                <h4>Pulseiras</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== JOIAS NOVAS ========== -->
+<section class="products-section" id="novas">
+    <div class="container">
+        <div class="section-title">
+            <span class="subtitle">Novidades</span>
+            <h2>Joias Novas</h2>
+            <span class="divider"></span>
+        </div>
+        <div class="products-grid" id="productsNew"></div>
+    </div>
+</section>
+
+<!-- ========== JOIAS SEMI-NOVAS ========== -->
+<section class="products-section seminovas" id="seminovas">
+    <div class="container">
+        <div class="section-title">
+            <span class="subtitle">Oportunidades</span>
+            <h2>Joias Semi-Novas</h2>
+            <span class="divider"></span>
+            <p style="color:var(--gray);font-size:0.9rem;margin-top:8px;">Peças com até 40% de desconto, revisadas e com garantia</p>
+        </div>
+        <div class="products-grid" id="productsSemi"></div>
+    </div>
+</section>
+
+<!-- ========== COMO FUNCIONA ========== -->
+<section class="how-it-works" id="como-funciona">
+    <div class="container">
+        <div class="section-title">
+            <span class="subtitle">Simples Assim</span>
+            <h2>Como Funciona</h2>
+            <span class="divider"></span>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h4>Escolha sua Joia</h4>
+                <p>Navegue pelo catálogo e encontre a peça dos seus sonhos.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h4>Fale Conosco</h4>
+                <p>Clique no botão do WhatsApp e envie sua mensagem.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h4>Atendimento Personalizado</h4>
+                <p>Nossa equipe irá te atender com toda atenção.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h4>Receba em Casa</h4>
+                <p>Enviamos com segurança para todo o Brasil.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== DEPOIMENTOS ========== -->
+<section class="testimonials" id="depoimentos">
+    <div class="container">
+        <div class="section-title">
+            <span class="subtitle">Clientes Felizes</span>
+            <h2>Depoimentos</h2>
+            <span class="divider"></span>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p>"Comprei um anel semi-novo e veio perfeito! A embalagem é linda e o atendimento pelo WhatsApp foi super rápido."</p>
+                <div class="author">Marina S.<span>São Paulo - SP</span></div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p>"La Bella é sinônimo de elegância. Comprei um colar novo para presentear e foi um sucesso. Super recomendo!"</p>
+                <div class="author">Camila R.<span>Rio de Janeiro - RJ</span></div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p>"As semi-novas têm preço justo e qualidade impecável. Já comprei brincos e pulseira. Voltarei mais vezes!"</p>
+                <div class="author">Juliana M.<span>Belo Horizonte - MG</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== CTA FINAL ========== -->
+<section class="cta-final">
+    <div class="container">
+        <h2>Pronta para <span>brilhar</span>?</h2>
+        <p>Escolha sua joia agora mesmo e receba atendimento exclusivo pelo WhatsApp.</p>
+        <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C+quero+comprar+uma+joia+da+La+Bella+%F0%9F%92%8E"
+        class="btn-primary" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp"></i> Comprar pelo WhatsApp
+    </a>
+</div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo-footer">La <span>Bella</span></div>
+                <p>Joias novas e semi-novas selecionadas com excelência. Atendimento personalizado via WhatsApp.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Links Rápidos</h4>
+                <a href="#novas">Joias Novas</a>
+                <a href="#seminovas">Semi-Novas</a>
+                <a href="#como-funciona">Como Funciona</a>
+                <a href="#depoimentos">Depoimentos</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <a href="https://wa.me/5511999999999" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <a href="mailto:contato@labela.com.br"><i class="fa-solid fa-envelope"></i> contato@labela.com.br</a>
+            </div>
+            <div class="footer-col">
+                <h4>Informações</h4>
+                <a href="#">Política de Privacidade</a>
+                <a href="#">Termos de Uso</a>
+                <a href="#">Trocas e Devoluções</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 La Bella Joias. Todos os direitos reservados. | Desenvolvido com 💛</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ========== WHATSAPP FLOATING ========== -->
+<a href="https://wa.me/5511999999999?text=Ol%C3%A1%21+Estou+no+site+da+La+Bella+e+quero+mais+informa%C3%A7%C3%B5es+%F0%9F%92%8E"
+class="whatsapp-float" target="_blank" rel="noopener" aria-label="Fale pelo WhatsApp" title="Fale pelo WhatsApp">
+<i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+    // ===== DADOS DOS PRODUTOS =====
+    const newProducts = [{
+        name: 'Anel Solitário Diamante',
+        material: 'Ouro 18k • Diamante 0.5ct',
+        price: 4290,
+        image: 'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=500&h=500&fit=crop&auto=format',
+        badge: 'Novo'
+    }, {
+        name: 'Colar de Pérolas Clássico',
+        material: 'Prata 925 • Pérolas Naturais',
+        price: 1890,
+        image: 'https://images.unsplash.com/photo-1584302179602-e4c3d3c25d8a?w=500&h=500&fit=crop&auto=format',
+        badge: 'Novo'
+    }, {
+        name: 'Brincos Argola Elegance',
+        material: 'Ouro 18k • Design Exclusivo',
+        price: 2150,
+        image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500&h=500&fit=crop&auto=format',
+        badge: 'Novo'
+    }, {
+        name: 'Pulseira Tennis Premium',
+        material: 'Ouro Branco 18k • Zircônias',
+        price: 3580,
+        image: 'https://images.unsplash.com/photo-1599643478518-a530e8b2e1e2?w=500&h=500&fit=crop&auto=format',
+        badge: 'Novo'
+    }, {
+        name: 'Anel Esmeralda Real',
+        material: 'Ouro 18k • Esmeralda 1.2ct',
+        price: 5600,
+        image: 'https://images.unsplash.com/photo-1608042314453-ae338d80c427?w=500&h=500&fit=crop&auto=format',
+        badge: 'Novo'
+    }, {
+        name: 'Gargantilha Coração',
+        material: 'Ouro Rosé 18k • Rubis',
+        price: 2750,
+        image: 'https://images.unsplash.com/photo-1515562141507-567f06c927e3?w=500&h=500&fit=crop&auto=format',
+        badge: 'Novo'
+    }];
+
+    const semiProducts = [{
+        name: 'Anel Safira Vintage',
+        material: 'Ouro 18k • Safira 0.8ct',
+        price: 2800,
+        originalPrice: 4600,
+        discount: 39,
+        image: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=500&h=500&fit=crop&auto=format',
+        badge: 'Semi-Novo'
+    }, {
+        name: 'Colar Choker Pérolas',
+        material: 'Prata 925 • Pérolas Cultivadas',
+        price: 950,
+        originalPrice: 1580,
+        discount: 40,
+        image: 'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=500&h=500&fit=crop&auto=format',
+        badge: 'Semi-Novo'
+    }, {
+        name: 'Brincos de Luxo',
+        material: 'Ouro 18k • Diamantes',
+        price: 3200,
+        originalPrice: 5100,
+        discount: 37,
+        image: 'https://images.unsplash.com/photo-1629224316810-9d8805b95e76?w=500&h=500&fit=crop&auto=format',
+        badge: 'Semi-Novo'
+    }, {
+        name: 'Pulseira Elos Cravejados',
+        material: 'Ouro 18k • Zircônias',
+        price: 1900,
+        originalPrice: 3100,
+        discount: 38,
+        image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=500&h=500&fit=crop&auto=format',
+        badge: 'Semi-Novo'
+    }];
+
+    const whatsappBase = 'https://wa.me/5511999999999?text=';
+
+    function createProductCard(product) {
+        const isSemi = product.badge === 'Semi-Novo';
+        const badgeClass = isSemi ? 'badge-semi' : 'badge-new';
+        const message = encodeURIComponent(
+            `Olá! Tenho interesse na joia "${product.name}" - ${product.material} - Preço: R$ ${product.price.toFixed(2).replace('.', ',')}. Pode me dar mais informações? 💎`
+            );
+        const priceFormatted = product.price.toFixed(2).replace('.', ',');
+        const originalFormatted = product.originalPrice ? product.originalPrice.toFixed(2).replace('.', ',') :
+        null;
+
+        return `
+        <div class="product-card">
+        <div class="image-wrap">
+        <img src="${product.image}" alt="${product.name}" loading="lazy">
+        <span class="product-badge ${badgeClass}">${product.badge}</span>
+        ${isSemi ? `<span class="badge-discount">-${product.discount}%</span>` : ''}
+        </div>
+        <div class="product-info">
+        <h3>${product.name}</h3>
+        <p class="material">${product.material}</p>
+        <div class="price-row">
+        ${originalFormatted ? `<span class="price-original">R$ ${originalFormatted}</span>` : ''}
+        <span class="price-current">R$ ${priceFormatted}</span>
+        </div>
+        <p class="price-installments">ou em até 12x no cartão</p>
+        <a href="${whatsappBase + message}" class="btn-whatsapp-sm" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp"></i> Comprar
+        </a>
+        </div>
+        </div>`;
+    }
+
+    function renderProducts() {
+        const newContainer = document.getElementById('productsNew');
+        const semiContainer = document.getElementById('productsSemi');
+        newContainer.innerHTML = newProducts.map(p => createProductCard(p)).join('');
+        semiContainer.innerHTML = semiProducts.map(p => createProductCard(p)).join('');
+    }
+    
+    // ===== MENU MOBILE =====
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    function toggleMenu() {
+        hamburger.classList.toggle('active');
+        navLinks.classList.toggle('active');
+    }
+    function closeMenu() {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('active');
+    }
+
+    // ===== HEADER SCROLL =====
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 60) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+
+    // ===== SCROLL PARA SEÇÃO =====
+    function scrollToSection(id) {
+        closeMenu();
+        const el = document.getElementById(id);
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    // ===== FECHAR MENU AO CLICAR FORA =====
+    document.addEventListener('click', (e) => {
+        if (!navLinks.contains(e.target) && !hamburger.contains(e.target) && navLinks.classList.contains(
+                'active')) {
+            closeMenu();
+        }
+    });
+
+    // ===== INICIALIZAR =====
+    renderProducts();
+    console.log('✨ La Bella Joias - Site carregado com sucesso!');
+    console.log('📱 Atendimento via WhatsApp pronto.');
+    console.log('💎 Produtos novos:', newProducts.length, '| Semi-novos:', semiProducts.length);
+</script>
+</body>
+</html>
